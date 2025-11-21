@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.AnalyticsController"
+      spacing="20">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Analytics Dashboard" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    
+    <HBox spacing="40" alignment="CENTER">
+        <VBox alignment="CENTER" styleClass="metric-box" style="-fx-padding: 15; -fx-background-color: #e3f2fd; -fx-background-radius: 5;">
+            <Label fx:id="totalApplicationsLabel" style="-fx-font-size: 16px;"/>
+        </VBox>
+        <VBox alignment="CENTER" styleClass="metric-box" style="-fx-padding: 15; -fx-background-color: #e8f5e9; -fx-background-radius: 5;">
+            <Label fx:id="successRateLabel" style="-fx-font-size: 16px;"/>
+        </VBox>
+        <VBox alignment="CENTER" styleClass="metric-box" style="-fx-padding: 15; -fx-background-color: #fff3e0; -fx-background-radius: 5;">
+            <Label fx:id="resumeExportsLabel" style="-fx-font-size: 16px;"/>
+        </VBox>
+    </HBox>
+
+    <VBox fx:id="chartContainer" spacing="20" VBox.vgrow="ALWAYS"/>
+</VBox>

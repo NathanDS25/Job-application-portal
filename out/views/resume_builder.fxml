@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controllers.ResumeBuilderController">
+    <left>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <Label text="Resume Builder" style="-fx-font-size: 16px;"/>
+            <TextField fx:id="nameField" promptText="Full Name"/>
+            <TextField fx:id="emailField" promptText="Email"/>
+            <TextArea fx:id="educationArea" promptText="Education"/>
+            <TextArea fx:id="experienceArea" promptText="Experience"/>
+            <Button text="Update Preview" onAction="#updatePreview"/>
+            <Button text="Export to TXT" onAction="#exportResume"/>
+        </VBox>
+    </left>
+    <center>
+        <TextArea fx:id="previewArea" editable="false" wrapText="true" style="-fx-font-family: monospace;"/>
+    </center>
+</BorderPane>

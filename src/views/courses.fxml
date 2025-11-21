@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.CoursesController"
+      spacing="15">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+    
+    <Label text="Available Courses" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Filter by Category:" style="-fx-font-size: 14px;"/>
+        <ComboBox fx:id="categoryFilter" prefWidth="200"/>
+        <Label fx:id="enrollmentStatus" style="-fx-text-fill: #666;"/>
+    </HBox>
+    
+    <Label text="Double-click a course to view detailed information" 
+           style="-fx-font-style: italic; -fx-text-fill: #666;"/>
+           
+    <ListView fx:id="courseList" VBox.vgrow="ALWAYS" style="-fx-background-radius: 5;"/>
+</VBox>

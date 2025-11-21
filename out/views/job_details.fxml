@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.JobDetailsController"
+      spacing="15">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label fx:id="titleLabel" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+    <Label fx:id="companyLocationLabel" style="-fx-font-size: 18px;"/>
+    <Label fx:id="categoryLabel" style="-fx-font-size: 14px; -fx-text-fill: #666;"/>
+    
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+        <VBox spacing="10">
+            <Label text="Job Description" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <TextArea fx:id="descriptionArea" wrapText="true" editable="false" 
+                     prefRowCount="5" style="-fx-background-color: transparent;"/>
+            
+            <Label text="Requirements" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <TextArea fx:id="requirementsArea" wrapText="true" editable="false"
+                     prefRowCount="5" style="-fx-background-color: transparent;"/>
+            
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+                <Label fx:id="deadlineLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            </HBox>
+            
+            <Label fx:id="skillsMatchLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+            
+            <Label text="Cover Letter" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <TextArea fx:id="coverLetterArea" wrapText="true" promptText="Write your cover letter here..."
+                     prefRowCount="6"/>
+            
+            <HBox spacing="10">
+                <VBox spacing="5">
+                    <Label fx:id="charCountLabel" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                    <Label fx:id="wordCountLabel" style="-fx-font-size: 12px; -fx-text-fill: #666;"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="saveDraftButton" text="Save Draft" />
+            </HBox>
+            
+            <HBox spacing="10">
+                <Button fx:id="attachResumeButton" text="Attach Resume" onAction="#handleAttachResume"/>
+                <Button fx:id="previewButton" text="Preview Resume" />
+                <Label fx:id="resumeLabel" text="No resume selected" />
+            </HBox>
+            
+            <Label fx:id="applicationStatusLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+        </VBox>
+    </ScrollPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancel" onAction="#handleCancel"/>
+        <Button text="Apply" defaultButton="true" onAction="#handleApply"
+                style="-fx-base: #4CAF50;"/>
+    </HBox>
+</VBox>

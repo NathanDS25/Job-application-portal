@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controllers.JobSearchController"
+      spacing="10">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="Search jobs..." HBox.hgrow="ALWAYS"
+                  onKeyReleased="#filterJobs"/>
+        <ComboBox fx:id="categoryBox" prefWidth="200" promptText="Filter by Category" 
+                  onAction="#filterByCategory"/>
+        <Button fx:id="postJobButton" text="Post Job" onAction="#handlePostJob"
+                style="-fx-base: #4CAF50;"/>
+    </HBox>
+
+    <Label text="Double-click a job listing to view details" 
+           style="-fx-font-style: italic; -fx-text-fill: #666;"/>
+
+    <TableView fx:id="jobTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="titleColumn" text="Title" prefWidth="200"/>
+            <TableColumn fx:id="companyColumn" text="Company" prefWidth="150"/>
+            <TableColumn fx:id="locationColumn" text="Location" prefWidth="150"/>
+            <TableColumn fx:id="categoryColumn" text="Category" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>

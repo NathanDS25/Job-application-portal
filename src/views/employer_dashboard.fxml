@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.EmployerDashboardController">
+    <top>
+        <VBox spacing="10.0" style="-fx-padding: 15; -fx-background-color: #f0f0f0;">
+            <Label fx:id="welcomeLabel" text="Welcome, Employer!" style="-fx-font-size: 20; -fx-font-weight: bold;" />
+            <HBox spacing="10.0">
+                <Button text="Logout" fx:id="logoutButton" style="-fx-padding: 8 20;" />
+            </HBox>
+        </VBox>
+    </top>
+    
+    <center>
+        <TabPane fx:id="mainTabPane" tabClosingPolicy="UNAVAILABLE">
+            <!-- Jobs Tab -->
+            <Tab text="My Job Postings" closable="false">
+                <VBox spacing="10.0" style="-fx-padding: 15;">
+                    <HBox spacing="10.0">
+                        <Button fx:id="postJobButton" text="Post New Job" onAction="#handlePostJob" style="-fx-padding: 8 20;" />
+                        <Button text="Edit" style="-fx-padding: 8 20;" />
+                        <Button text="Close Job" style="-fx-padding: 8 20;" />
+                    </HBox>
+                    <TableView fx:id="jobsTable" prefHeight="300.0">
+                        <columns>
+                            <TableColumn fx:id="jobTitleColumn" text="Job Title" prefWidth="200.0" />
+                            <TableColumn fx:id="statusColumn" text="Status" prefWidth="100.0" />
+                            <TableColumn text="Applications" prefWidth="100.0" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- Applicants Tab -->
+            <Tab text="Applicants" closable="false">
+                <VBox spacing="10.0" style="-fx-padding: 15;">
+                    <HBox spacing="10.0">
+                        <Button text="Add to Shortlist" fx:id="addToShortlistButton" style="-fx-padding: 8 20;" />
+                        <Button text="Accept" style="-fx-padding: 8 20;" />
+                        <Button text="Reject" style="-fx-padding: 8 20;" />
+                    </HBox>
+                    <TableView fx:id="applicantsTable" prefHeight="300.0">
+                        <columns>
+                            <TableColumn fx:id="candidateColumn" text="Candidate" prefWidth="150.0" />
+                            <TableColumn fx:id="appliedJobColumn" text="Applied Job" prefWidth="150.0" />
+                            <TableColumn fx:id="applicationStatusColumn" text="Status" prefWidth="100.0" />
+                            <TableColumn text="Applied Date" prefWidth="100.0" />
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+
+            <!-- Shortlists Tab -->
+            <Tab text="Shortlists" closable="false">
+                <VBox spacing="10.0" style="-fx-padding: 15;">
+                    <HBox spacing="10.0">
+                        <Button text="Create Shortlist" fx:id="createShortlistButton" style="-fx-padding: 8 20;" />
+                        <Button text="Export" style="-fx-padding: 8 20;" />
+                        <Button text="Delete" style="-fx-padding: 8 20;" />
+                    </HBox>
+                    <HBox spacing="20.0" prefHeight="300.0">
+                        <VBox prefWidth="200.0">
+                            <Label text="My Shortlists:" style="-fx-font-weight: bold;" />
+                            <ListView fx:id="shortlistView" prefHeight="250.0" />
+                        </VBox>
+                        <VBox prefWidth="400.0">
+                            <Label text="Candidates in Shortlist:" style="-fx-font-weight: bold;" />
+                            <TableView prefHeight="250.0">
+                                <columns>
+                                    <TableColumn text="Name" prefWidth="150.0" />
+                                    <TableColumn text="Rank" prefWidth="50.0" />
+                                    <TableColumn text="Notes" prefWidth="150.0" />
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </HBox>
+                </VBox>
+            </Tab>
+
+            <!-- Analytics Tab -->
+            <Tab text="Analytics" closable="false">
+                <VBox spacing="10.0" style="-fx-padding: 15;">
+                    <HBox spacing="10.0">
+                        <Label text="Total Applications:" />
+                        <Label text="0" />
+                    </HBox>
+                    <HBox spacing="10.0">
+                        <Label text="Total Shortlisted:" />
+                        <Label text="0" />
+                    </HBox>
+                    <HBox spacing="10.0">
+                        <Label text="Accepted:" />
+                        <Label text="0" />
+                    </HBox>
+                    <Button fx:id="viewAnalyticsButton" text="View Detailed Analytics" style="-fx-padding: 8 20;" />
+                </VBox>
+            </Tab>
+        </TabPane>
+    </center>
+</BorderPane>
